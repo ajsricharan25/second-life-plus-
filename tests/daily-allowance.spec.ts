@@ -90,12 +90,37 @@ async function mockSignIn(context: BrowserContext, initialUsed = 0, failLast = f
 }
 async function signIn(page: Page) {
   await page.goto('/')
-  await expect(page.getByRole('button', { name: 'Sign in for AI', exact: true })).toBeEnabled()
+  await expect(
+    page.getByRole('button', { name: 'Sign in / Create account', exact: true }),
+  ).toBeEnabled()
   await expect(page.getByRole('button', { name: 'Analyze with AI', exact: true })).toBeDisabled()
-  await page.getByRole('button', { name: 'Sign in for AI', exact: true }).click()
+  await page.getByRole('button', { name: 'Sign in / Create account', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Sign out', exact: true })).toBeVisible()
+  await expect(page.getByText('Sign-in Help', { exact: true })).toHaveCount(0)
   await expect(page.getByLabel('Daily AI allowance')).not.toContainText('Checking your access')
 }
+
+test('sign-in help expands without signing in or spending AI requests', async ({
+  context,
+  page,
+}) => {
+  const requests = await mockSignIn(context)
+  await page.goto('/')
+  const help = page.getByText('Sign-in Help', { exact: true })
+  const signup = page.getByText(/at least 15 characters/)
+  await expect(help).toBeVisible()
+  await expect(signup).toBeHidden()
+  await help.click()
+  await expect(signup).toBeVisible()
+  await expect(page.getByText('Continue with Google')).toBeVisible()
+  await expect(page.getByText(/link in the reset email/)).toBeVisible()
+  await expect(page.getByText('does not change your Google password')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await help.press('Enter')
+  await expect(signup).toBeHidden()
+  await expect(page.getByRole('button', { name: 'Analyze with AI', exact: true })).toBeDisabled()
+  expect(requests.calls()).toBe(0)
+})
 
 test('sign-in protects AI actions and the third request disables new calls while keeping the report', async ({
   context,
@@ -131,7 +156,9 @@ test('sign-in protects AI actions and the third request disables new calls while
   expect(accessibility.violations).toEqual([])
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.getByRole('button', { name: 'Sign out', exact: true }).click()
-  await expect(page.getByRole('button', { name: 'Sign in for AI', exact: true })).toBeVisible()
+  await expect(
+    page.getByRole('button', { name: 'Sign in / Create account', exact: true }),
+  ).toBeVisible()
   await signIn(page)
   await expect(page.getByLabel('Daily AI allowance')).toContainText('0 of 3')
   await expect(page.getByRole('button', { name: 'Analyze with AI', exact: true })).toBeDisabled()

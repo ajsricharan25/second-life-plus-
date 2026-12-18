@@ -46,7 +46,7 @@ Save and deploy the latest `main` commit in the same Vercel project.
 
 ## 4. Verify the live limit
 
-1. Open the Ready deployment. Select **Sign in for AI** and create/sign in to an account. Allow the sign-in pop-up if the browser blocks it.
+1. Open the Ready deployment. Select **Sign in / Create account** and create/sign in to an account. Allow the sign-in pop-up if the browser blocks it.
 2. Check that it shows **3 of 3 AI requests left today**.
 3. Run an assessment and two follow-up actions. The count should become **0 of 3**, and AI buttons should be disabled. Existing reports, downloads and direct searches remain usable.
 4. Sign out and sign back in with the **same account**, or use another browser. The count must still be **0 of 3** for that day.

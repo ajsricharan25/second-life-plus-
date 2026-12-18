@@ -1,3 +1,4 @@
+import { ChevronDown, CircleHelp } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import {
@@ -77,6 +78,45 @@ export function ResearchAccessProvider({ children }: { children: ReactNode }) {
   return <AccessContext.Provider value={value}>{children}</AccessContext.Provider>
 }
 
+function SignInHelp() {
+  return (
+    <details className="sign-in-help">
+      <summary>
+        <CircleHelp size={16} aria-hidden="true" />
+        Sign-in Help
+        <ChevronDown size={15} aria-hidden="true" />
+      </summary>
+      <div className="sign-in-steps">
+        <div>
+          <strong>Create an account</strong>
+          <p>
+            Select <b>Sign in / Create account</b>, then <b>Sign up</b> in the pop-up. Enter your
+            email and choose a password with at least 15 characters.
+          </p>
+        </div>
+        <div>
+          <strong>Sign in</strong>
+          <p>
+            Enter your email and Second Life Plus password in the pop-up. If you signed up with
+            Google, choose <b>Continue with Google</b> again.
+          </p>
+        </div>
+        <div>
+          <strong>Forgot your password?</strong>
+          <p>
+            Select <b>Forgot password?</b> in the pop-up, enter your account email and follow the
+            link in the reset email to choose a new password.
+          </p>
+        </div>
+      </div>
+      <p className="sign-in-note">
+        Resetting your Second Life Plus password{' '}
+        <strong>does not change your Google password</strong>, even if you use a Gmail address.
+      </p>
+    </details>
+  )
+}
+
 export function DailyAllowance() {
   const access = useResearchAccess()
   if (!access.enabled) return null
@@ -113,14 +153,17 @@ export function DailyAllowance() {
         )}
       </div>
       {access.login && !access.authenticated && (
-        <button
-          type="button"
-          className="button button-secondary"
-          onClick={() => void access.login!()}
-          disabled={access.loading}
-        >
-          Sign in for AI
-        </button>
+        <>
+          <button
+            type="button"
+            className="button button-secondary"
+            onClick={() => void access.login!()}
+            disabled={access.loading}
+          >
+            Sign in / Create account
+          </button>
+          <SignInHelp />
+        </>
       )}
       {access.refresh && access.authenticated && access.error && (
         <button

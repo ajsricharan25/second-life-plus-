@@ -212,6 +212,7 @@ a {
   color: var(--green);
 }
 button:focus-visible,
+.sign-in-help summary:focus-visible,
 a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
@@ -3596,6 +3597,7 @@ main {
 }
 .daily-allowance {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
   margin: 1rem clamp(1rem, 4vw, 4rem);
@@ -3615,6 +3617,45 @@ main {
 }
 .daily-allowance .button {
   flex-shrink: 0;
+}
+.sign-in-help {
+  flex: 0 0 100%;
+  margin-top: -0.5rem;
+}
+.sign-in-help summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  margin-left: auto;
+  min-height: 32px;
+  padding: 0 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.sign-in-help summary::-webkit-details-marker {
+  display: none;
+}
+.sign-in-help summary:hover {
+  background: #dce8d4;
+}
+.sign-in-help[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.sign-in-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0.5rem 0 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ccd8c5;
+}
+.sign-in-note {
+  padding: 0.7rem 1rem;
+  background: white;
+  border-radius: 6px;
 }
 .report-costs {
   margin: 1.5rem 0;
@@ -3778,8 +3819,13 @@ main {
   cursor: wait;
 }
 @media (max-width: 600px) {
-  .daily-allowance {
-    flex-wrap: wrap;
+  .daily-allowance:has(.sign-in-help) > div,
+  .daily-allowance:has(.sign-in-help) .button {
+    flex-basis: 100%;
+  }
+  .sign-in-help summary {
+    margin-inline: auto;
+    min-height: 44px;
   }
   .cost-scroll-hint {
     display: block;
